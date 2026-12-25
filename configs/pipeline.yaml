@@ -1,0 +1,65 @@
+# Pipeline Configuration
+# This file controls all pipeline parameters
+
+project:
+  name: "Persian AI Dubbing"
+  version: "1.0.0"
+  target_language: "fa"
+
+paths:
+  input_video: "video.mp4"
+  output_dir: "outputs"
+  temp_dir: "temp"
+
+audio:
+  sample_rate: 16000
+  channels: 1
+  format: "wav"
+
+source_separation:
+  model: "htdemucs"
+  stems: ["vocals", "no_vocals"]
+
+stt:
+  model: "large-v3"
+  language: "en"
+  word_timestamps: true
+  batch_size: 16
+
+diarization:
+  model: "pyannote/speaker-diarization-3.1"
+  min_speakers: 1
+  max_speakers: 10
+
+translation:
+  model: "facebook/nllb-200-distilled-600M"
+  source_lang: "eng_Latn"
+  target_lang: "pes_Arab"
+  max_length: 512
+
+voice_cloning:
+  backend: "omnivoice"
+  model_id: "k2-fsa/OmniVoice"
+  reference_duration_min: 5
+  reference_duration_max: 15
+  min_speaker_segments: 3
+
+timing:
+  max_stretch_ratio: 1.15
+  min_stretch_ratio: 0.85
+  target_error_ms: 50
+
+mixing:
+  original_speech_volume: 0.0
+  background_volume: 1.0
+  tts_volume: 1.0
+  normalize_loudness: true
+  target_lufs: -16
+
+verification:
+  max_duration_diff_sec: 0.05
+  max_timing_error_ms: 50
+  min_speaker_count: 1
+  require_voice_clone: true
+  require_source_separation: true
+"

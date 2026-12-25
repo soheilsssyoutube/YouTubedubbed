@@ -1,0 +1,25 @@
+# Colab GPU Dependencies (pinned versions)
+# Install with: pip install -r requirements-colab.txt
+
+# Core
+torch==2.3.0
+torchaudio==2.3.0
+whisperx==3.1.1
+demucs==4.0.1
+transformers==4.40.0
+sentencepiece==0.2.0
+sacremoses==0.1.1
+accelerate==0.30.0
+
+# Voice Cloning
+gradio_client==1.0.0
+huggingface_hub==0.23.0
+
+# Audio
+soundfile==0.12.1
+librosa==0.10.2
+numpy==1.26.4
+
+# Utilities
+pyyaml==6.0.1
+"

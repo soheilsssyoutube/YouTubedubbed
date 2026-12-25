@@ -1,0 +1,29 @@
+# Ignore large files and directories
+real_test/
+dubbing-workspace/
+.harness/
+*.mp4
+*.wav
+*.mp3
+*.flac
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Model files
+*.pt
+*.pth
+*.safetensors
+*.bin
+*.onnx
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+"
