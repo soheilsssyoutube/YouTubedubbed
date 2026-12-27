@@ -27,7 +27,9 @@ stt:
   batch_size: 16
 
 diarization:
-  model: "pyannote/speaker-diarization-3.1"
+  # WhisperX 3.8.x / pyannote-audio 4.x default. Gated: accept the model terms
+  # on huggingface.co with the same HF token used in the notebook.
+  model: "pyannote/speaker-diarization-community-1"
   min_speakers: 1
   max_speakers: 10
 
@@ -38,8 +40,9 @@ translation:
   max_length: 512
 
 voice_cloning:
-  backend: "omnivoice"
+  backend: "omnivoice"          # local GPU only, no remote fallback
   model_id: "k2-fsa/OmniVoice"
+  dtype: "float16"
   reference_duration_min: 5
   reference_duration_max: 15
   min_speaker_segments: 3
@@ -62,4 +65,3 @@ verification:
   min_speaker_count: 1
   require_voice_clone: true
   require_source_separation: true
-"

@@ -249,4 +249,3 @@ And use:
 | Google Web Speech | Unofficial | ⚠️ No guarantee |
 | Demucs | MIT | ✅ Yes (not usable) |
 | pyannote | MIT | ✅ Yes (needs token) |
-"

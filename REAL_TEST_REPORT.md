@@ -71,4 +71,3 @@ All components are free and keyless:
 - Translation: MyMemory API (anonymous)
 - TTS: Edge-TTS (free)
 - Processing: FFmpeg (open source)
-"

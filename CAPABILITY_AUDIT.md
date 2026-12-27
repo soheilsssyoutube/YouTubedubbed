@@ -115,4 +115,3 @@ No programmatic path from Termux/Harness to a GPU runtime has been found. Every 
 No audio file has been generated. No voice cloning has been performed. No dubbing has been completed. The status remains:
 
 **NOT VERIFIED — GPU EXECUTION REQUIRED**
-"

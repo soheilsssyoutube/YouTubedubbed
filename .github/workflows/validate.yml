@@ -12,26 +12,37 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.10'
-      
-      - name: Install dependencies
-        run: |
-          pip install -q pyyaml
-          pip install -q -r requirements-colab.txt 2>/dev/null || true
-      
+          python-version: '3.12'
+
+      # CI is CPU-only validation. GPU packages (torch, OmniVoice, WhisperX...)
+      # are NOT installed here; they run on Colab. See README_COLAB.md.
+      - name: Install validation dependencies
+        run: pip install -q pyyaml
+
       - name: Validate config
+        run: python -c "import yaml; yaml.safe_load(open('configs/pipeline.yaml')); print('Config valid')"
+
+      - name: Validate Python modules
+        run: python -m py_compile pipeline/*.py && echo "Python modules compile"
+
+      - name: Validate notebook
         run: |
-          python -c "import yaml; yaml.safe_load(open('configs/pipeline.yaml')); print('Config valid')"
-      
-      - name: Validate scripts
-        run: |
-          python -m py_compile scripts/*.py pipeline/*.py 2>&1 || true
-          echo "Scripts validated"
-      
+          python - <<'PY'
+          import json, ast
+          nb = json.load(open('REAL_PERSIAN_DUBBING_COLAB.ipynb', encoding='utf-8'))
+          code = [c for c in nb['cells'] if c['cell_type'] == 'code']
+          for i, c in enumerate(code):
+              src = ''.join(c['source'])
+              # strip IPython magics (lines starting with %/!) before parsing
+              src = '\n'.join(l for l in src.split('\n') if not l.lstrip().startswith(('%', '!')))
+              ast.parse(src, filename=f'cell{i}')
+          print(f"Notebook: {len(nb['cells'])} cells, {len(code)} code cells parse OK")
+          PY
+
       - name: Check video file
         run: |
           if [ -f "real_test/video.mp4" ]; then
@@ -40,7 +51,3 @@ jobs:
           else
             echo "No video file found (expected for CI)"
           fi
-      
-      - name: Validate notebook
-        run: |
-          python -c "import json; nb=json.load(open('REAL_PERSIAN_DUBBING_COLAB.ipynb')); print(f'Notebook: {len(nb[\"cells\"])} cells')"
