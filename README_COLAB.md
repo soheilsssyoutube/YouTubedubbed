@@ -6,9 +6,8 @@
 
 1. Open the notebook from GitHub in Colab (link in the guide).
 2. Runtime → Change runtime type → T4 GPU.
-3. Run Cell 1 and Cell 2 only.
-4. **Runtime → Restart session** (required after Cell 2).
-5. Run Cell 3 onward. Do not use "Run all" before the restart.
+3. Run Cells 1 to 4. If Cell 4 says "Restart session", restart once and run Cell 4 again.
+4. Continue from Cell 5 onward.
 6. Paste your HuggingFace token (Cell 4), upload your video (Cell 5).
 7. Download `FINAL_PERSIAN_DUB.mp4` at the end.
 
