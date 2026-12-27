@@ -17,7 +17,7 @@ torchcodec==0.7.0
 omnivoice==0.2.1
 gradio==6.34.0
 accelerate==1.16.0
-pydub==0.2.5
+pydub==0.25.1
 tensorboardX==2.6.2.2
 webdataset==0.2.100
 
