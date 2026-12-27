@@ -69,7 +69,7 @@ Fix (already built into CELL 2 of the notebook):
    `torch==2.8.0 / torchaudio==2.8.0 / torchvision==0.23.0` together with their
    NVIDIA runtime dependencies, and verifies in a fresh process that
    `torchaudio` loads its native library. It stops with a clear message if not.
-4. If Colab shows "Restart runtime", restart once, then continue from Cell 3.
+4. Restart only if Cell 4 asks for it (stale torch in memory), then run Cell 4 again.
 
 Do not run Cell 2 piece by piece on a runtime that has already failed.
 
