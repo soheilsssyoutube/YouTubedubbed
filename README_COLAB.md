@@ -5,11 +5,9 @@
 **Persian step-by-step guide: [COLAB_GUIDE_FA.md](COLAB_GUIDE_FA.md)**
 
 1. Open the notebook from GitHub in Colab (link in the guide).
-2. Runtime → Change runtime type → T4 GPU.
-3. Run Cells 1 to 4. If Cell 4 says "Restart session", restart once and run Cell 4 again.
-4. Continue from Cell 5 onward.
-6. Paste your HuggingFace token (Cell 4), upload your video (Cell 5).
-7. Download `FINAL_PERSIAN_DUB.mp4` at the end.
+2. Runtime → Disconnect and delete runtime, then Runtime → Change runtime type → T4 GPU.
+3. Runtime → Run all. Enter the HuggingFace token (Cell 4) and upload the video (Cell 5) when asked.
+4. Download `FINAL_PERSIAN_DUB.mp4` at the end.
 
 ## Requirements
 

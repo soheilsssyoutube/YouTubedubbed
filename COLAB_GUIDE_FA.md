@@ -27,16 +27,16 @@ pyannote (تشخیص گوینده) مدل «gated» هست. باید یک بار
    - اگه در اجرای سلول ۸ خطای `gated` یا `403` دیدی، همون صفحه‌ای که در متن خطا آدرسش هست رو هم قبول کن.
 3. یک توکن بساز: huggingface.co → Settings → Access Tokens → **New token** با دسترسی **Write**. توکن رو کپی کن (فقط برای خودت، جایی عمومی نذار).
 
-## ۴. اجرای سلول‌ها به ترتیب (این ترتیب مهمه)
-| مرحله | کار | نکته |
-|---|---|---|
-| **سلول ۱** | بررسی GPU | باید GPU ببینه. اگه نه، به مرحله ۲ برگرد. |
-| **سلول ۲** | نصب کتابخانه‌ها | حدود ۵ تا ۱۰ دقیقه. **قبلش حتماً Runtime → Disconnect and delete runtime بزن** (یه runtime تازه)، بعد سلول ۱ و ۲ رو اجرا کن. |
-| **سلول ۳** | بررسی کتابخونه‌ها | |
-| **سلول ۴** | گارد نسخه و GPU | اگه این سلول گفت «Restart session»، فقط در این صورت: منوی **Runtime → Restart session** و سلول ۴ رو دوباره اجرا کن. اگه نگفت، ریستارت لازم نیست. |
-| **سلول ۵ به بعد** | بقیه‌ی نوت‌بوک | ادامه بده. |
+## ۴. اجرا (یه بار Run all، بدون ریستارت)
+1. **Runtime → Disconnect and delete runtime** (یه runtime کاملاً تازه).
+2. **Runtime → Change runtime type → T4 GPU** (اگه قبلاً نزدی).
+3. **Runtime → Run all**.
+4. Colab وسط کار دو بار متوقف می‌شه و منتظرت می‌مونه:
+   - **سلول ۴**: توکن HuggingFace رو paste کن و Enter بزن.
+   - **سلول ۵**: ویدیوی انگلیسی رو انتخاب کن.
+5. بقیه خودکار اجرا می‌شه (چند دقیقه تا چند ده دقیقه).
 
-⚠️ اگه ریستارت لازم شد، Run all وسط کار قطع می‌شه؛ در اون صورت بعد از ریستارت از سلول ۴ به بعد ادامه بده.
+فقط اگه **سلول ۴** صریحاً گفت «Restart session»، این کار رو بکن: **Runtime → Restart session** و بعد **Run all** رو دوباره بزن. در حالت عادی این پیام نباید بیاد.
 
 ## ۵. موقع اجرای سلول‌ها
 - **سلول ۴ (تنظیمات)**: کادر توکن ظاهر می‌شه. توکن HuggingFace رو paste کن و Enter بزن (تایپ‌ها مخفی‌ان، طبیعیه).
@@ -61,7 +61,7 @@ pyannote (تشخیص گوینده) مدل «gated» هست. باید یک بار
 | خطا | کار |
 |---|---|
 | `libcudart.so.12` یا `libtorchaudio` | Runtime → Disconnect and delete runtime، بعد از ابتدا از سلول ۱ |
-| `Kernel has torch ... loaded in memory` (سلول ۴) | Runtime → Restart session، بعد سلول ۴ رو دوباره اجرا کن |
+| `Kernel has torch ... loaded in memory` (سلول ۴) | Runtime → Restart session، بعد Run all |
 | `Restricted` / `401` / `gated` | مرحله ۳ (قبول شرایط مدل‌ها و توکن Write) رو کامل کن |
 | `CUDA GPU is required` | Runtime → Change runtime type → T4 GPU |
 | خطای دیگه | متن کامل سلول قرمز رو برای من بفرست |
