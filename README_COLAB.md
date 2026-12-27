@@ -2,14 +2,15 @@
 
 ## Quick Start (Google Colab)
 
-1. Open `REAL_PERSIAN_DUBBING_COLAB.ipynb` in Google Colab
-2. Runtime → Change runtime type → T4 GPU
-3. Run Cell 1 (GPU check) — verify GPU is available
-4. Run Cell 2 (install dependencies) — wait ~5 minutes
-5. Run Cell 3 (configuration) — enter your HuggingFace token
-6. Upload your video (or use existing `real_test/video.mp4`)
-7. Run All remaining cells
-8. Download `FINAL_PERSIAN_DUB.mp4`
+**Persian step-by-step guide: [COLAB_GUIDE_FA.md](COLAB_GUIDE_FA.md)**
+
+1. Open the notebook from GitHub in Colab (link in the guide).
+2. Runtime → Change runtime type → T4 GPU.
+3. Run Cell 1 and Cell 2 only.
+4. **Runtime → Restart session** (required after Cell 2).
+5. Run Cell 3 onward. Do not use "Run all" before the restart.
+6. Paste your HuggingFace token (Cell 4), upload your video (Cell 5).
+7. Download `FINAL_PERSIAN_DUB.mp4` at the end.
 
 ## Requirements
 
